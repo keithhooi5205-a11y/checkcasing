@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>手机壳型号搜索（员工工具）</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 40px; }
+    input { padding: 10px; width: 300px; }
+    button { padding: 10px 20px; margin-left: 10px; }
+    .result { margin-top: 20px; }
+    .link { display: block; margin: 8px 0; font-size: 18px; }
+    .link:hover { color: #007bff; text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <h1>📱 手机壳型号智能搜索</h1>
+  <p>输入型号并点击搜索（例如：Samsung A54 / Redmi Note 12 Pro）</p>
+
+  <input type="text" id="modelInput" placeholder="请输入手机型号..." />
+  <button onclick="generateLinks()">搜索</button>
+  <button onclick="clearLinks()">清空</button>
+
+  <div id="links" class="result"></div>
+
+  <script>
+    function generateLinks() {
+      const model = document.getElementById("modelInput").value.trim();
+      if (!model) {
+        alert("请输入型号！");
+        return;
+      }
+
+      const encodedEN = encodeURIComponent(model + " case");
+      const encodedCN = encodeURIComponent(model + " 手机壳");
+
+      const links = [
+        { name: "Amazon 搜索", url: `https://www.amazon.com/s?k=${encodedEN}` },
+        { name: "Shopee 搜索", url: `https://shopee.com/search?keyword=${encodedEN}` },
+        { name: "Lazada 搜索", url: `https://lazada.com/search?q=${encodedEN}` },
+        { name: "JD 搜索", url: `https://search.jd.com/Search?keyword=${encodedCN}` },
+        { name: "淘宝搜索", url: `https://s.taobao.com/search?q=${encodedCN}` },
+        { name: "Google 搜索", url: `https://www.google.com/search?q=${encodedEN}` }
+      ];
+
+      const container = document.getElementById("links");
+      container.innerHTML = "";
+      links.forEach(link => {
+        container.innerHTML += `<a class="link" href="${link.url}" target="_blank">${link.name}</a>`;
+      });
+    }
+
+    function clearLinks() {
+      document.getElementById("modelInput").value = "";
+      document.getElementById("links").innerHTML = "";
+    }
+
+    // 支持按 Enter 搜索
+    document.getElementById("modelInput").addEventListener("keypress", function(e) {
+      if (e.key === "Enter") generateLinks();
+    });
+  </script>
+</body>
+</html>
